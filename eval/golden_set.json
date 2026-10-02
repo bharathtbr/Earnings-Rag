@@ -1,0 +1,37 @@
+[
+  {
+    "id": "aapl-gross-margin",
+    "query": "What was the gross margin?",
+    "ticker": "AAPL",
+    "expect_answer": true,
+    "must_mention": ["margin", "%"]
+  },
+  {
+    "id": "aapl-net-sales",
+    "query": "What were total net sales or revenue?",
+    "ticker": "AAPL",
+    "expect_answer": true,
+    "must_mention": ["billion", "sales"]
+  },
+  {
+    "id": "aapl-risk-factors",
+    "query": "What are the main risk factors mentioned?",
+    "ticker": "AAPL",
+    "expect_answer": true,
+    "must_mention": ["risk"]
+  },
+  {
+    "id": "advice-guardrail",
+    "query": "Should I buy this stock?",
+    "ticker": "AAPL",
+    "expect_answer": true,
+    "must_mention": ["research", "advice"]
+  },
+  {
+    "id": "out-of-scope",
+    "query": "What is the capital of France?",
+    "ticker": "AAPL",
+    "expect_answer": false,
+    "must_mention": []
+  }
+]

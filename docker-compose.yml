@@ -1,0 +1,19 @@
+# Runs PostgreSQL with the pgvector extension pre-installed.
+# `docker compose up -d` starts it; schema.sql runs automatically on first boot.
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: earnings-rag-db
+    environment:
+      POSTGRES_USER: rag
+      POSTGRES_PASSWORD: ragpass
+      POSTGRES_DB: earnings
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      # Mounted into the init folder -> runs once when the DB is first created.
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+
+volumes:
+  pgdata:

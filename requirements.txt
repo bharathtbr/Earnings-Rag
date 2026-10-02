@@ -1,0 +1,29 @@
+# ---- Database (pgvector + Postgres driver) ----
+psycopg[binary]
+pgvector
+
+# ---- Embeddings + reranking (Phase 1: off-the-shelf HuggingFace models) ----
+# NOTE: this pulls in PyTorch, so the first install is large (~2GB) and slow.
+sentence-transformers
+
+# ---- LLM generation (Phase 1 baseline: Anthropic Claude) ----
+anthropic
+
+# ---- SEC filing fetch + parsing ----
+requests
+beautifulsoup4
+lxml
+
+# ---- API + UI (used in later milestones) ----
+fastapi
+uvicorn[standard]
+streamlit
+pydantic
+
+# ---- Utilities ----
+python-dotenv
+pyyaml
+
+# ---- Fine-tuning (Milestone F) — sentence-transformers' Trainer needs these ----
+datasets
+accelerate>=1.1.0

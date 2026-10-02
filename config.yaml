@@ -1,0 +1,26 @@
+# Bootstrap configuration — read by main.py
+#
+# This controls what `python main.py` does before launching the UI.
+# Secrets still live in .env (never here).
+
+data:
+  # Companies to index on first run.
+  tickers:
+    - AAPL
+    - MSFT
+    - NVDA
+
+  filing_type: 10-K          # 10-K (annual), 10-Q (quarterly), or 8-K
+  filings_per_ticker: 1      # how many of that type per company
+
+  # Ingest automatically when the database has no chunks yet.
+  # Set false if you'd rather ingest manually.
+  auto_ingest: true
+
+database:
+  # Apply db/schema.sql on startup (safe — everything is CREATE ... IF NOT EXISTS).
+  auto_migrate: true
+
+ui:
+  port: 8501
+  headless: false            # true = don't auto-open a browser tab
